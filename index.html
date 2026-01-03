@@ -16,7 +16,26 @@
             text-align:center;
         }
 
-        .text{font-size:40px; z-index:2;}
+        #startBtn{
+            font-size:24px;
+            padding:15px 30px;
+            cursor:pointer;
+            z-index:3;
+            border:none;
+            border-radius:10px;
+            background:white;
+            color:#ff758c;
+            transition: transform 0.2s;
+        }
+        #startBtn:hover{
+            transform: scale(1.1);
+        }
+
+        .text{
+            font-size:40px;
+            z-index:2;
+            display:none;
+        }
 
         .heart{
             position:absolute;
@@ -49,46 +68,64 @@
 
 <body>
 
-<audio autoplay loop>
-    <source src="music/theme.mp3" type="audio/mpeg">
-</audio>
+<button id="startBtn">Click to see Surprise!</button>
 
 <div class="text" id="text"></div>
 
+<audio id="themeAudio" loop>
+    <source src="music/theme.mp3" type="audio/mpeg">
+</audio>
+
 <script>
-const messages=[
- "Hellooo Cutieeeeeeeeee 💕",
- "You are so beautiful ✨",
- "Can you be mine again ❤️"
-];
-let i=0;
-const el=document.getElementById("text");
-function show(){
- el.innerHTML=messages[i++];
- if(i<messages.length) setTimeout(show,3000);
-}
-show();
+const btn = document.getElementById('startBtn');
+const textEl = document.getElementById('text');
+const audio = document.getElementById('themeAudio');
 
-function heart(){
- let h=document.createElement("div");
- h.className="heart";
- h.innerHTML="❤️";
- h.style.left=Math.random()*100+"vw";
- h.style.animationDuration=(3+Math.random()*3)+"s";
- document.body.appendChild(h);
- setTimeout(()=>h.remove(),6000);
-}
-setInterval(heart,300);
+btn.addEventListener('click', ()=>{
+    // Hide button, show text
+    btn.style.display = 'none';
+    textEl.style.display = 'block';
 
-function sparkle(){
- let s=document.createElement("div");
- s.className="sparkle";
- s.style.left=Math.random()*100+"vw";
- s.style.top=Math.random()*100+"vh";
- document.body.appendChild(s);
- setTimeout(()=>s.remove(),2000);
-}
-setInterval(sparkle,200);
+    // Play audio
+    audio.play();
+
+    // Start text messages
+    const messages = [
+        "Hellooo Cutieeeeeeeeee 💕",
+        "You are so beautiful ✨",
+        "Dont be afraid, Be Confident ❤️",
+        "Do you genuinely want to be together again? ❤️"
+    ];
+    let i = 0;
+    function show(){
+        textEl.innerHTML = messages[i++];
+        if(i<messages.length) setTimeout(show,3000);
+    }
+    show();
+
+    // Start hearts animation
+    function heart(){
+        let h = document.createElement("div");
+        h.className="heart";
+        h.innerHTML="❤️";
+        h.style.left=Math.random()*100+"vw";
+        h.style.animationDuration=(3+Math.random()*3)+"s";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),6000);
+    }
+    setInterval(heart,300);
+
+    // Start sparkles
+    function sparkle(){
+        let s=document.createElement("div");
+        s.className="sparkle";
+        s.style.left=Math.random()*100+"vw";
+        s.style.top=Math.random()*100+"vh";
+        document.body.appendChild(s);
+        setTimeout(()=>s.remove(),2000);
+    }
+    setInterval(sparkle,200);
+});
 </script>
 
 </body>
