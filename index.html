@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Surprise</title>
+    <style>
+        body{
+            margin:0;
+            height:100vh;
+            overflow:hidden;
+            background:linear-gradient(45deg,#ff758c,#ff7eb3);
+            color:white;
+            font-family:cursive;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+        }
+
+        .text{font-size:40px; z-index:2;}
+
+        .heart{
+            position:absolute;
+            bottom:-50px;
+            font-size:24px;
+            color:red;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp{
+            from{transform:translateY(0);}
+            to{transform:translateY(-110vh);}
+        }
+
+        .sparkle{
+            position:absolute;
+            width:6px;
+            height:6px;
+            background:white;
+            border-radius:50%;
+            animation: sparkle 2s infinite;
+        }
+
+        @keyframes sparkle{
+            0%,100%{opacity:0.3;}
+            50%{opacity:1;}
+        }
+    </style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+    <source src="music/theme.mp3" type="audio/mpeg">
+</audio>
+
+<div class="text" id="text"></div>
+
+<script>
+const messages=[
+ "Hellooo Cutieeeeeeeeee 💕",
+ "You are so beautiful ✨",
+ "Can you be mine again ❤️"
+];
+let i=0;
+const el=document.getElementById("text");
+function show(){
+ el.innerHTML=messages[i++];
+ if(i<messages.length) setTimeout(show,3000);
+}
+show();
+
+function heart(){
+ let h=document.createElement("div");
+ h.className="heart";
+ h.innerHTML="❤️";
+ h.style.left=Math.random()*100+"vw";
+ h.style.animationDuration=(3+Math.random()*3)+"s";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),6000);
+}
+setInterval(heart,300);
+
+function sparkle(){
+ let s=document.createElement("div");
+ s.className="sparkle";
+ s.style.left=Math.random()*100+"vw";
+ s.style.top=Math.random()*100+"vh";
+ document.body.appendChild(s);
+ setTimeout(()=>s.remove(),2000);
+}
+setInterval(sparkle,200);
+</script>
+
+</body>
+</html>
